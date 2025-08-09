@@ -15,9 +15,9 @@ import { CartItem } from './cart-item';
         <h2 class="text-lg md:text-4xl font-semibold text-center mt-2 mb-4">
           Shopping Cart
         </h2>
-        @if(cartItems.length > 0) {
+        @if(cartService.cart().length > 0) {
         <div class="flex flex-col gap-y-4 p-2">
-          @for (item of cartItems; track item.id) {
+          @for (item of cartService.cart(); track item.id) {
           <app-cart-item [item]="item" />
           }
         </div>
@@ -33,6 +33,4 @@ import { CartItem } from './cart-item';
 })
 export class Cart {
   cartService = inject(CartService);
-
-  cartItems = this.cartService.cart();
 }
